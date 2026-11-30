@@ -1,0 +1,38 @@
+name: Build introduction Word document
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/scripts/build_intro_word.py"
+      - ".github/workflows/build-word-introduction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-word:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Word document generator
+        run: pip install python-docx
+      - name: Generate the introduction
+        run: python .github/scripts/build_intro_word.py
+      - name: Commit the generated Word file to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "document-word/Introduction-generale-informatique.docx"
+          if git diff --cached --quiet; then
+            echo "No Word changes to commit."
+          else
+            git commit -m "Build professional Word introduction [skip ci]"
+            git push
+          fi
