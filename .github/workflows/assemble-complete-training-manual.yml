@@ -1,0 +1,44 @@
+name: Assemble complete computer training manual
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "document-word/Introduction-generale-informatique.docx"
+      - "document-word/Formation-Microsoft-Word.docx"
+      - ".github/scripts/assemble_complete_training_manual.py"
+      - ".github/workflows/assemble-complete-training-manual.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assemble-complete-manual-main
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install document assembly and illustration libraries
+        run: pip install python-docx docxcompose Pillow
+      - name: Assemble introduction and Microsoft Word into one illustrated manual
+        run: python .github/scripts/assemble_complete_training_manual.py
+      - name: Commit the complete manual
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "document-word/Manuel-complet-formation-informatique.docx" "document-word/illustration-couverture-formation.png"
+          if git diff --cached --quiet; then
+            echo "No complete manual changes."
+          else
+            git commit -m "docs: publish complete illustrated computer training manual [skip ci]"
+            git push
+          fi
