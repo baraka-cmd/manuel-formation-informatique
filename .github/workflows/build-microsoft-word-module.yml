@@ -11,7 +11,7 @@ on:
       - ".github/scripts/append_word_images_shapes.py"
       - ".github/scripts/append_word_headers_footers_pagination.py"
       - ".github/scripts/append_word_page_design_watermark_color_borders.py"
-      - ".github/scripts/append_word_layout_references_review_view.py"
+      - ".github/scripts/append_word_layout_references_review_view.py"\n      - ".github/scripts/append_word_keyboard_special_characters.py"
       - ".github/workflows/build-microsoft-word-module.yml"
       - "word/**"
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
         run: python .github/scripts/append_word_page_design_watermark_color_borders.py
       - name: Add comprehensive Layout, References, Review and View lessons (captures 25 to 31)
         run: python .github/scripts/append_word_layout_references_review_view.py
-      - name: Commit the Word module
+      - name: Add keyboard and special characters appendix\n        run: python .github/scripts/append_word_keyboard_special_characters.py\n      - name: Commit the Word module
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
