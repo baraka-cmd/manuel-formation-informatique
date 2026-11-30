@@ -8,6 +8,7 @@ on:
       - ".github/scripts/append_word_interface_saving.py"
       - ".github/scripts/append_word_home_ribbon.py"
       - ".github/scripts/append_word_tables_insertion.py"
+      - ".github/scripts/append_word_images_shapes.py"
       - ".github/workflows/build-microsoft-word-module.yml"
       - "word/**"
   workflow_dispatch:
@@ -35,6 +36,8 @@ jobs:
         run: python .github/scripts/append_word_home_ribbon.py
       - name: Add detailed Insertion and table lessons (captures 8 to 11)
         run: python .github/scripts/append_word_tables_insertion.py
+      - name: Add detailed Images and Shapes lessons (captures 12 to 14)
+        run: python .github/scripts/append_word_images_shapes.py
       - name: Commit the Word module
         run: |
           git config user.name "github-actions[bot]"
