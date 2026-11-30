@@ -27,7 +27,9 @@ jobs:
         run: pip install python-docx
       - name: Generate the standalone Microsoft Word module
         run: python .github/scripts/build_microsoft_word_module.py
-      - name: Add interface and saving lessons\n        run: python .github/scripts/append_word_interface_saving.py\n      - name: Commit the Word module
+      - name: Add interface and saving lessons
+        run: python .github/scripts/append_word_interface_saving.py
+      - name: Commit the Word module
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
