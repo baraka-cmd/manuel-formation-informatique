@@ -1,11 +1,14 @@
-name: Build introduction Word document
+name: Build and update Word training manual
 
 on:
   push:
     branches: [main]
     paths:
       - ".github/scripts/build_intro_word.py"
+      - ".github/scripts/build_windows_chapter.py"
       - ".github/workflows/build-word-introduction.yml"
+      - "03-contenu/00-introduction-generale-informatique.md"
+      - "windows/**"
   workflow_dispatch:
 
 permissions:
@@ -23,9 +26,11 @@ jobs:
           python-version: "3.12"
       - name: Install Word document generator
         run: pip install python-docx
-      - name: Generate the introduction
+      - name: Generate the introduction Word document
         run: python .github/scripts/build_intro_word.py
-      - name: Commit the generated Word file to the repository
+      - name: Add the first Windows lesson and its original screenshots
+        run: python .github/scripts/build_windows_chapter.py
+      - name: Commit the generated Word manual
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -33,6 +38,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No Word changes to commit."
           else
-            git commit -m "Build professional Word introduction [skip ci]"
+            git commit -m "docs: add first Windows lessons to Word manual [skip ci]"
             git push
           fi
