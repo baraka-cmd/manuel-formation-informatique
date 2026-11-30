@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/scripts/build_intro_word.py"
       - ".github/scripts/build_windows_chapter.py"
+      - ".github/scripts/build_windows_chapter_3a_4.py"
       - ".github/workflows/build-word-introduction.yml"
       - "03-contenu/00-introduction-generale-informatique.md"
       - "windows/**"
@@ -28,8 +29,10 @@ jobs:
         run: pip install python-docx
       - name: Generate the introduction Word document
         run: python .github/scripts/build_intro_word.py
-      - name: Add the first Windows lesson and its original screenshots
+      - name: Add the first Windows lessons and original screenshots
         run: python .github/scripts/build_windows_chapter.py
+      - name: Add practical window controls and disk navigation
+        run: python .github/scripts/build_windows_chapter_3a_4.py
       - name: Commit the generated Word manual
         run: |
           git config user.name "github-actions[bot]"
@@ -38,6 +41,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No Word changes to commit."
           else
-            git commit -m "docs: add first Windows lessons to Word manual [skip ci]"
+            git commit -m "docs: add practical Windows window and disk lessons [skip ci]"
             git push
           fi
