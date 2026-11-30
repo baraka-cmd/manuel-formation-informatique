@@ -11,6 +11,7 @@ on:
       - ".github/scripts/append_word_images_shapes.py"
       - ".github/scripts/append_word_headers_footers_pagination.py"
       - ".github/scripts/append_word_page_design_watermark_color_borders.py"
+      - ".github/scripts/append_word_layout_references_review_view.py"
       - ".github/workflows/build-microsoft-word-module.yml"
       - "word/**"
   workflow_dispatch:
@@ -44,6 +45,8 @@ jobs:
         run: python .github/scripts/append_word_headers_footers_pagination.py
       - name: Add detailed Page Design lessons (captures 19 to 23)
         run: python .github/scripts/append_word_page_design_watermark_color_borders.py
+      - name: Add comprehensive Layout, References, Review and View lessons (captures 25 to 31)
+        run: python .github/scripts/append_word_layout_references_review_view.py
       - name: Commit the Word module
         run: |
           git config user.name "github-actions[bot]"
