@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/scripts/build_microsoft_word_module.py"
       - ".github/scripts/append_word_interface_saving.py"
+      - ".github/scripts/append_word_home_ribbon.py"
       - ".github/workflows/build-microsoft-word-module.yml"
       - "word/**"
   workflow_dispatch:
@@ -29,6 +30,8 @@ jobs:
         run: python .github/scripts/build_microsoft_word_module.py
       - name: Add interface and saving lessons
         run: python .github/scripts/append_word_interface_saving.py
+      - name: Add detailed Home ribbon lessons (captures 4 to 7)
+        run: python .github/scripts/append_word_home_ribbon.py
       - name: Commit the Word module
         run: |
           git config user.name "github-actions[bot]"
